@@ -91,8 +91,9 @@ enshot1](Add screenshot 1 here with proper name)
 enshot2](Add screenshot 2 here with proper name)
 *it shows what happens when we click an item to buy or borrow*
 
-![Screenshot3](Add screenshot 3 here with proper name)
-*shows how ypu post the objects
+![Scre<img width="1920" height="1008" alt="post" src="https://github.com/user-attachments/assets/853ee4f0-b0e9-4716-b264-e610a137e61b" />
+enshot3](Add screenshot 3 here with proper name)
+*shows how you post the items*
 
 #### Diagrams
 
