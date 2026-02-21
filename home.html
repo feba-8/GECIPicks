@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GECI Picks - Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:#f4f6f8;
+}
+
+/* header */
+.header{
+    background:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 20px rgba(0,0,0,.05);
+}
+
+.logo{
+    font-weight:800;
+    font-size:24px;
+    color:#3b82f6;
+}
+
+.welcome{
+    color:#6b7280;
+}
+
+/* search bar */
+.search{
+    padding:20px 40px;
+}
+
+.search input{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:1px solid #e5e7eb;
+    background:white;
+    font-size:14px;
+}
+
+/* grid */
+.container{
+    padding:20px 40px 50px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* cards */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+    transition:.3s;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 40px rgba(0,0,0,.1);
+}
+
+/* category tag */
+.tag{
+    display:inline-block;
+    padding:5px 10px;
+    font-size:11px;
+    border-radius:20px;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.free{background:#dcfce7;color:#166534;}
+.paid{background:#fee2e2;color:#991b1b;}
+.category{background:#dbeafe;color:#1e40af;}
+
+.title{
+    font-weight:700;
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.desc{
+    font-size:13px;
+    color:#6b7280;
+    margin-bottom:10px;
+}
+
+.price{
+    font-weight:700;
+    font-size:14px;
+    margin-top:8px;
+}
+
+/* floating doodle */
+.doodle{
+    position:fixed;
+    width:70px;
+    height:70px;
+    background:#e9d5ff;
+    border-radius:50%;
+    bottom:20px;
+    right:20px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    transition:.3s;
+}
+
+.doodle:hover{
+    transform:scale(1.1);
+}
+
+/* popup */
+.popup{
+    position:fixed;
+    bottom:110px;
+    right:20px;
+    background:#111827;
+    color:white;
+    padding:12px 16px;
+    border-radius:10px;
+    font-size:13px;
+    opacity:0;
+    transition:.3s;
+}
+
+.show{opacity:1;}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL THEME ---------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f7ff,#fff6d9);
+    margin: 0;
+}
+
+/* ---------- DOODLE BACKGROUND ---------- */
+
+body::before {
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#ffd54f;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:#81d4fa;
+    border-radius:50%;
+    bottom:-80px;
+    left:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+/* ---------- CARDS ---------- */
+
+.card, .item-card, form {
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(45deg,#42a5f5,#66bb6a);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ---------- INPUTS ---------- */
+
+input, textarea {
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
+    width:100%;
+    transition:0.2s;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#42a5f5;
+    box-shadow:0 0 6px rgba(66,165,245,0.5);
+}
+
+/* ---------- HEADER LOGO ---------- */
+
+.logo {
+    font-size:26px;
+    font-weight:600;
+    color:#1976d2;
+    cursor:pointer;
+}
+
+.logo span {
+    color:#ffb300;
+}
+<style>
+
+/* FLOATING DOODLES */
+
+.doodle {
+    position: fixed;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+.d2 { top: 60%; right: 15%; animation-delay: 2s; }
+.d3 { bottom: 15%; left: 40%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+</style>
+</head>
+<div class="logo" onclick="location.href='home.html'">
+    GECI <span>Picks</span>
+</div>
+
+<body>
+<div style="display:flex; justify-content:space-between; padding:15px; background:#f0f0f0;">
+    <h2>Home</h2>
+    <a href="post.html">
+        <button>+ Post Item</button>
+    </a>
+</div>
+
+<div class="search">
+    <input placeholder="Search books, calculators, components...">
+</div>
+
+<div class="container">
+<div class="grid">
+
+   <div class="card" onclick="openItem()">
+    <div class="tag category">Academic</div>
+    <div class="title">Scientific Calculator (Casio fx-991ES)</div>
+    <div class="desc">Working condition | 2 years used | Borrow anytime</div>
+    <div class="tag free" id="calcStatus">Free Borrow</div>
+</div>
+
+    <div class="card">
+        <div class="tag category">Books</div>
+        <div class="title">Engineering Mathematics Vol 1</div>
+        <div class="desc">Dr. B.S. Grewal | Good condition</div>
+        <div class="price">₹250</div>
+        <div class="tag paid">For Sale</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Lab</div>
+        <div class="title">Safety Gloves (Pair)</div>
+        <div class="desc">Industrial gloves | Almost new</div>
+        <div class="tag free">Free Borrow</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Electronics</div>
+        <div class="title">Arduino Uno + Jumper Wires</div>
+        <div class="desc">Perfect for mini project</div>
+        <div class="price">₹400</div>
+        <div class="tag paid">For Sale</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Mechanical</div>
+        <div class="title">Mini Spanner Set</div>
+        <div class="desc">Useful for workshop practice</div>
+        <div class="tag free">Free Borrow</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Sports</div>
+        <div class="title">Football Boots (Size 6)</div>
+        <div class="desc">Used for one tournament</div>
+        <div class="price">₹600</div>
+        <div class="tag paid">For Sale</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Sports</div>
+        <div class="title">Yonex Badminton Racket</div>
+        <div class="desc">Lightweight | Good grip</div>
+        <div class="tag free">Free Borrow</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Misc</div>
+        <div class="title">Christmas Star Decoration</div>
+        <div class="desc">Hostel festive decoration</div>
+        <div class="tag free">Free Borrow</div>
+    </div>
+
+    <div class="card">
+        <div class="tag category">Campus</div>
+        <div class="title">Extra ID Card Tag</div>
+        <div class="desc">Brand new | Transparent holder</div>
+        <div class="tag free">Free</div>
+    </div>
+
+
+<div class="header">
+    <h2>GECI Picks</h2>
+
+    <!-- ADD THIS LINE HERE -->
+    <button class="btn reset" onclick="resetDemo()">Reset Demo</button>
+
+</div>
+
+</div>
+</div>
+
+<div class="doodle" onclick="showPopup()">💡</div>
+<div class="popup" id="popup">Tip: Borrowing builds trust in campus 🌱</div>
+
+<script>
+document.getElementById("username").innerText =
+localStorage.getItem("name") || "Student";
+
+function showPopup(){
+    const pop = document.getElementById("popup");
+    pop.classList.add("show");
+    setTimeout(() => pop.classList.remove("show"), 2000);
+}
+
+function openItem(){
+    window.location.href = "item.html";
+}
+if(localStorage.getItem("calcReserved") === "yes"){
+    document.getElementById("calcStatus").innerText = "Reserved";
+    document.getElementById("calcStatus").style.background="#fef3c7";
+    document.getElementById("calcStatus").style.color="#92400e";
+}
+</script>
+<script>
+function resetDemo(){
+    localStorage.clear();
+    location.reload();
+}
+</script>
+<script>
+
+window.onload = function() {
+
+    const reserved = localStorage.getItem("calculatorReserved");
+
+    if (reserved === "true") {
+        document.getElementById("calcStatus").innerText = "Reserved";
+        document.getElementById("calcStatus").style.background = "#ffd54f";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

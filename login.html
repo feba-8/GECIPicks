@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GECI Picks - Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f6f8;
+    font-family:'Nunito',sans-serif;
+    overflow:hidden;
+}
+
+/* brush strokes */
+.brush{
+    position:absolute;
+    width:260px;
+    height:90px;
+    background:linear-gradient(90deg,#bfdbfe,#93c5fd);
+    opacity:.35;
+    filter:blur(18px);
+    border-radius:60px;
+    transform:rotate(-8deg);
+}
+.brush.b1{top:8%;left:10%}
+.brush.b2{bottom:12%;right:10%;transform:rotate(12deg)}
+
+/* bubbles */
+.bubble{
+    position:absolute;
+    width:70px;height:70px;
+    border-radius:50%;
+    opacity:.55;
+    cursor:pointer;
+    animation:float 8s infinite ease-in-out;
+}
+.bubble:nth-child(1){top:12%;left:15%;background:#fde68a;}
+.bubble:nth-child(2){top:70%;left:82%;background:#c7f9cc;}
+.bubble:nth-child(3){top:18%;left:75%;background:#e9d5ff;}
+.bubble:nth-child(4){top:82%;left:18%;background:#fbcfe8;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-18px)}
+100%{transform:translateY(0)}
+}
+
+/* card */
+.card{
+    width:390px;
+    background:white;
+    padding:42px 35px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,.12);
+    position:relative;
+    z-index:2;
+}
+
+/* sticky note */
+.noteSticker{
+    position:absolute;
+    top:-18px;
+    right:-18px;
+    background:#fde68a;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:12px;
+    transform:rotate(6deg);
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    font-family:'Patrick Hand',cursive;
+}
+
+.logo{
+    font-weight:800;
+    font-size:32px;
+    color:#3b82f6;
+    text-align:center;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:25px;
+    color:#6b7280;
+    font-family:'Patrick Hand',cursive;
+    font-size:16px;
+}
+
+.field{margin-bottom:15px}
+
+label{font-size:13px;color:#4b5563}
+
+input{
+    width:100%;
+    margin-top:6px;
+    padding:11px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    background:#f9fafb;
+    font-size:14px;
+    transition:.2s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#3b82f6;
+    background:white;
+    box-shadow:0 0 0 3px rgba(59,130,246,.15);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:15px;
+    background:#3b82f6;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+button:hover{background:#2563eb}
+
+/* sparkle */
+button::after{
+    content:"✨";
+    position:absolute;
+    right:15px;
+    opacity:0;
+    transition:.3s;
+}
+button:hover::after{opacity:1}
+
+/* popup */
+.popup{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#111827;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-size:13px;
+    opacity:0;
+    transition:.4s;
+}
+.show{opacity:1}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL THEME ---------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f7ff,#fff6d9);
+    margin: 0;
+}
+
+/* ---------- DOODLE BACKGROUND ---------- */
+
+body::before {
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#ffd54f;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:#81d4fa;
+    border-radius:50%;
+    bottom:-80px;
+    left:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+/* ---------- CARDS ---------- */
+
+.card, .item-card, form {
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(45deg,#42a5f5,#66bb6a);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ---------- INPUTS ---------- */
+
+input, textarea {
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
+    width:100%;
+    transition:0.2s;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#42a5f5;
+    box-shadow:0 0 6px rgba(66,165,245,0.5);
+}
+
+/* ---------- HEADER LOGO ---------- */
+
+.logo {
+    font-size:26px;
+    font-weight:600;
+    color:#1976d2;
+    cursor:pointer;
+}
+
+.logo span {
+    color:#ffb300;
+}
+<style>
+
+/* FLOATING DOODLES */
+
+.doodle {
+    position: fixed;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+.d2 { top: 60%; right: 15%; animation-delay: 2s; }
+.d3 { bottom: 15%; left: 40%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+</style>
+</head>
+<div class="logo" onclick="location.href='home.html'">
+    GECI <span>Picks</span>
+</div>
+
+<body>
+    <div class="doodle d1">✨</div>
+<div class="doodle d2">🌸</div>
+<div class="doodle d3">⭐</div>
+
+<div class="brush b1"></div>
+<div class="brush b2"></div>
+
+<div class="bubble" onclick="pop(this)"></div>
+<div class="bubble" onclick="pop(this)"></div>
+<div class="bubble" onclick="pop(this)"></div>
+<div class="bubble" onclick="pop(this)"></div>
+
+<div class="card">
+<div class="noteSticker">be kind ♡</div>
+
+<div class="logo">GECI Picks</div>
+<div class="subtitle">borrow • share • help each other</div>
+
+<div class="field">
+<label>Name</label>
+<input id="name">
+</div>
+
+<div class="field">
+<label>Department & Year</label>
+<input id="dept">
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input id="phone">
+</div>
+
+<div class="field">
+<label>Backup Phone</label>
+<input id="backup">
+</div>
+
+<div class="field">
+<label>Hostel / Home</label>
+<input id="place">
+</div>
+
+<button onclick="login()">Enter Campus</button>
+</div>
+
+<div class="popup" id="popup">Welcome to GECI Picks 🌱</div>
+
+<script>
+function login(){
+const name=document.getElementById("name").value;
+if(name===""){alert("Please enter your name");return;}
+localStorage.setItem("name",name);
+document.getElementById("popup").classList.add("show");
+setTimeout(()=>window.location.href="home.html",900);
+}
+
+function pop(el){
+el.style.transform="scale(1.5)";
+el.style.opacity="0";
+setTimeout(()=>el.remove(),250);
+}
+</script>
+
+</body>
+</html>

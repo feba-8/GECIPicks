@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GECI Picks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f4f6f8;
+    font-family:'Nunito',sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* soft brush strokes */
+.brush{
+    position:absolute;
+    width:320px;
+    height:120px;
+    background:linear-gradient(90deg,#bfdbfe,#93c5fd);
+    opacity:.35;
+    filter:blur(25px);
+    border-radius:80px;
+    transform:rotate(-10deg);
+}
+.brush.b1{top:10%;left:8%}
+.brush.b2{bottom:15%;right:10%;transform:rotate(15deg)}
+
+/* floating doodles */
+.bubble{
+    position:absolute;
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    opacity:.5;
+    animation:float 7s infinite ease-in-out;
+}
+.bubble:nth-child(1){top:15%;left:20%;background:#fde68a;}
+.bubble:nth-child(2){top:70%;left:75%;background:#c7f9cc;}
+.bubble:nth-child(3){top:25%;left:80%;background:#e9d5ff;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+
+.container{
+    z-index:2;
+}
+
+.logo{
+    font-size:48px;
+    font-weight:800;
+    color:#3b82f6;
+}
+
+.tagline{
+    margin-top:10px;
+    font-size:18px;
+    color:#6b7280;
+    font-family:'Patrick Hand',cursive;
+}
+
+.desc{
+    margin-top:15px;
+    font-size:14px;
+    color:#4b5563;
+}
+
+button{
+    margin-top:35px;
+    padding:14px 28px;
+    border:none;
+    border-radius:14px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL THEME ---------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f7ff,#fff6d9);
+    margin: 0;
+}
+
+/* ---------- DOODLE BACKGROUND ---------- */
+
+body::before {
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#ffd54f;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:#81d4fa;
+    border-radius:50%;
+    bottom:-80px;
+    left:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+/* ---------- CARDS ---------- */
+
+.card, .item-card, form {
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(45deg,#42a5f5,#66bb6a);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ---------- INPUTS ---------- */
+
+input, textarea {
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
+    width:100%;
+    transition:0.2s;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#42a5f5;
+    box-shadow:0 0 6px rgba(66,165,245,0.5);
+}
+
+/* ---------- HEADER LOGO ---------- */
+
+.logo {
+    font-size:26px;
+    font-weight:600;
+    color:#1976d2;
+    cursor:pointer;
+}
+
+.logo span {
+    color:#ffb300;
+}
+<style>
+
+/* FLOATING DOODLES */
+
+.doodle {
+    position: fixed;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+.d2 { top: 60%; right: 15%; animation-delay: 2s; }
+.d3 { bottom: 15%; left: 40%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+</style>
+</head>
+<div class="logo" onclick="location.href='home.html'">
+    GECI <span>Picks</span>
+</div>
+
+<body>
+
+<div class="brush b1"></div>
+<div class="brush b2"></div>
+
+<div class="bubble"></div>
+<div class="bubble"></div>
+<div class="bubble"></div>
+
+<div class="container">
+    <div class="logo">GECI Picks</div>
+    <div class="tagline">Borrow • Share • Support</div>
+    <div class="desc">A student-to-student sharing space inside GECI campus</div>
+
+    <button onclick="enter()">Enter Campus</button>
+</div>
+
+<script>
+function enter(){
+    window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>

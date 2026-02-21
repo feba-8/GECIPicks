@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post an Item — GECI Picks</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Inter:wght@300;400;600&display=swap');
+
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --accent:#7aa7ff;
+  --accent-soft:#e6eeff;
+  --ink:#2c2c34;
+  --line:#e2e6f0;
+}
+
+body{
+  margin:0;
+  font-family:Inter, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+
+header{
+  padding:20px 28px;
+  font-family:"Patrick Hand", cursive;
+  font-size:32px;
+  color:#3d5fb7;
+}
+
+.container{
+  max-width:720px;
+  margin:20px auto 60px;
+  background:var(--card);
+  padding:28px 30px 36px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.06);
+  position:relative;
+}
+
+h2{
+  margin-top:0;
+  font-weight:600;
+}
+
+label{
+  display:block;
+  margin-top:18px;
+  font-size:14px;
+  font-weight:600;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:12px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  margin-top:6px;
+  font-size:14px;
+  background:#fbfcff;
+}
+
+textarea{ resize:vertical; min-height:90px; }
+
+button{
+  margin-top:24px;
+  padding:13px 18px;
+  border:none;
+  border-radius:12px;
+  background:var(--accent);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(122,167,255,.35);} 
+
+.doodle{
+  position:absolute;
+  font-family:"Patrick Hand";
+  color:#7aa7ff55;
+  pointer-events:none;
+}
+
+.star{ top:-18px; right:20px; font-size:28px; }
+.note{ bottom:-20px; left:18px; font-size:18px; }
+
+.loading{
+  position:fixed;
+  inset:0;
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+.spinner{
+  width:48px;
+  height:48px;
+  border:4px solid #dfe6ff;
+  border-top:4px solid var(--accent);
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-bottom:18px;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.quote{
+  font-family:"Patrick Hand";
+  font-size:20px;
+  color:#4c63c7;
+  max-width:320px;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL THEME ---------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f7ff,#fff6d9);
+    margin: 0;
+}
+
+/* ---------- DOODLE BACKGROUND ---------- */
+
+body::before {
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#ffd54f;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:#81d4fa;
+    border-radius:50%;
+    bottom:-80px;
+    left:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+/* ---------- CARDS ---------- */
+
+.card, .item-card, form {
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(45deg,#42a5f5,#66bb6a);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ---------- INPUTS ---------- */
+
+input, textarea {
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
+    width:100%;
+    transition:0.2s;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#42a5f5;
+    box-shadow:0 0 6px rgba(66,165,245,0.5);
+}
+
+/* ---------- HEADER LOGO ---------- */
+
+.logo {
+    font-size:26px;
+    font-weight:600;
+    color:#1976d2;
+    cursor:pointer;
+}
+
+.logo span {
+    color:#ffb300;
+}
+<style>
+
+/* FLOATING DOODLES */
+
+.doodle {
+    position: fixed;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+.d2 { top: 60%; right: 15%; animation-delay: 2s; }
+.d3 { bottom: 15%; left: 40%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+</style>
+</head>
+<div class="logo" onclick="location.href='home.html'">
+    GECI <span>Picks</span>
+</div>
+<body>
+
+
+
+
+<div class="container">
+  <div class="doodle star">✦</div>
+  <div class="doodle note">you might make someone's semester easier :)</div>
+  <h2>Post an item</h2>
+
+  <label>Item Name</label>
+  <input placeholder="Casio fx‑991EX calculator / Mechanics notes / Football boots">
+
+  <label>Category</label>
+  <select>
+    <option>Books & Notes</option>
+    <option>Electronics Components</option>
+    <option>Sports Items</option>
+    <option>Accessories</option>
+    <option>Free / Giveaway</option>
+  </select>
+
+  <label>Condition</label>
+  <select>
+    <option>Almost new</option>
+    <option>Good</option>
+    <option>Used but works well</option>
+  </select>
+
+  <label>Description</label>
+  <textarea placeholder="Mention years used, pros, cons, why you're selling, etc"></textarea>
+
+  <label>Price (leave 0 if free)</label>
+  <input type="number" placeholder="0">
+
+  <label>Meeting Place</label>
+  <input placeholder="Library steps / Main gate / Workshop block">
+
+  <label>Preferred Time</label>
+  <input placeholder="After 4:30pm / Lunch break">
+
+  <button onclick="submitPost()">Post Item</button>
+</div>
+
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  <div class="quote" id="quote"></div>
+</div>
+
+
+<script>
+const quotes=[
+  "Good seniors leave notes behind.",
+  "One small post = one junior saved.",
+  "Your unused stuff is someone’s lucky find.",
+  "Engineers recycle knowledge first.",
+  "Future topper might be waiting for this.",
+  "Campus economy in action ✨"
+];
+
+function submitPost(){
+  const load=document.getElementById('loading');
+  const q=document.getElementById('quote');
+  q.textContent=quotes[Math.floor(Math.random()*quotes.length)];
+  load.style.display='flex';
+  setTimeout(()=>{
+    q.textContent="Posted successfully! 🎉";
+    setTimeout(()=>load.style.display='none',1200);
+  },2200);
+}
+</script>
+<script>
+function submitPost(){
+    window.location.href = "home.html";
+}
+</script>
+</body>
+</html>

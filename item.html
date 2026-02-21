@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Item Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:#f4f6f8;
+font-family:'Nunito',sans-serif;
+display:flex;
+justify-content:center;
+padding:30px;
+}
+
+/* card */
+.card{
+width:360px;
+background:white;
+border-radius:22px;
+padding:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+position:relative;
+}
+
+/* image */
+.img{
+height:180px;
+border-radius:16px;
+background:linear-gradient(135deg,#bfdbfe,#93c5fd);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:60px;
+}
+
+/* title */
+h2{
+margin:15px 0 5px;
+}
+
+/* tag */
+.tag{
+display:inline-block;
+padding:5px 12px;
+border-radius:20px;
+font-size:13px;
+margin-right:6px;
+}
+.free{background:#dcfce7;color:#166534}
+.borrow{background:#fef3c7;color:#92400e}
+.price{background:#dbeafe;color:#1e3a8a}
+
+/* seller box */
+.seller{
+background:#f9fafb;
+border-radius:14px;
+padding:12px;
+margin:15px 0;
+font-size:14px;
+}
+
+/* buttons */
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:14px;
+margin-top:10px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+}
+
+.chat{background:#e5e7eb}
+.request{background:#fde68a}
+.buy{background:#3b82f6;color:white}
+
+.btn:hover{transform:scale(1.03)}
+
+.note{
+text-align:center;
+font-size:12px;
+color:#6b7280;
+margin-top:12px;
+font-family:'Patrick Hand',cursive;
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+
+/* FLOATING DOODLES */
+
+.doodle {
+    position: fixed;
+    font-size: 24px;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+.d1 { top: 20%; left: 10%; animation-delay: 0s; }
+.d2 { top: 60%; right: 15%; animation-delay: 2s; }
+.d3 { bottom: 15%; left: 40%; animation-delay: 4s; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+</style>
+
+<style>
+/* ---------- GLOBAL THEME ---------- */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#e0f7ff,#fff6d9);
+    margin: 0;
+}
+
+/* ---------- DOODLE BACKGROUND ---------- */
+
+body::before {
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:#ffd54f;
+    border-radius:50%;
+    top:-80px;
+    right:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    width:250px;
+    height:250px;
+    background:#81d4fa;
+    border-radius:50%;
+    bottom:-80px;
+    left:-80px;
+    opacity:0.25;
+    z-index:-1;
+}
+
+/* ---------- CARDS ---------- */
+
+.card, .item-card, form {
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    padding:20px;
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+    background: linear-gradient(45deg,#42a5f5,#66bb6a);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover {
+    transform:scale(1.05);
+    box-shadow:0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* ---------- INPUTS ---------- */
+
+input, textarea {
+    border-radius:10px;
+    border:1px solid #ccc;
+    padding:10px;
+    width:100%;
+    transition:0.2s;
+}
+
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#42a5f5;
+    box-shadow:0 0 6px rgba(66,165,245,0.5);
+}
+
+/* ---------- HEADER LOGO ---------- */
+
+.logo {
+    font-size:26px;
+    font-weight:600;
+    color:#1976d2;
+    cursor:pointer;
+}
+
+.logo span {
+    color:#ffb300;
+}
+</style>
+</head>
+<div class="logo" onclick="location.href='home.html'">
+    GECI <span>Picks</span>
+</div>
+<body>
+	
+
+<div class="card">
+
+<div class="img">🧮</div>
+
+<h2>Casio FX-991ES Plus</h2>
+
+<span class="tag borrow">Borrow</span>
+<span class="tag price">₹20 / day</span>
+
+<p>Good condition. Used for 1st year maths and circuits. All buttons working.</p>
+
+<div class="seller">
+<b>Ananya • ECE • 2nd Year</b><br>
+Available: 5 PM – 9 PM<br>
+Meet: Library block
+</div>
+
+<button class= "btn chat" onclick="showNumber()">Chat Owner</button>
+<button class="btn request" onclick="request()">Request Borrow</button>
+<button class="btn buy" onclick="buy()">Buy Now</button>
+
+
+<div class="note">Only meet inside campus • Stay safe 🌼</div>
+<div id="chatBox" style="
+display:none;
+border:1px solid #ccc;
+padding:10px;
+margin-top:15px;
+background:white;
+">
+
+<h3>Chat with Owner</h3>
+
+<div id="messages"></div>
+
+<input id="chatInput" placeholder="Type message..." style="width:70%;">
+<button onclick="sendMessage()">Send</button>
+
+</div>
+</div>
+
+<script>
+function chat(){
+alert("Chat feature in demo mode — imagine WhatsApp opens 😄");
+}
+
+function request(){
+localStorage.setItem("calcReserved","yes");
+alert("Request sent! Item reserved for you 🎉");
+window.location.href="home.html";
+}
+
+function buy(){
+alert("Pretend payment successful 🎉");
+}
+</script>
+<script>
+function resetDemo(){
+    localStorage.clear();
+    location.reload();
+}
+</script>
+<script>
+function borrowItem(){
+    localStorage.setItem("calculatorReserved", "true");
+    document.getElementById("borrowBtn").innerText = "Reserved";
+}
+</script>
+<script>
+window.onload = function(){
+    let reserved = localStorage.getItem("calculatorReserved");
+
+    if(reserved === "true"){
+        document.getElementById("borrowBtn").innerText = "Reserved";
+    }
+}
+</script>
+<script>
+
+function openChat(){
+    document.getElementById("chatBox").style.display = "block";
+}
+
+
+function sendMessage(){
+
+    let input = document.getElementById("chatInput");
+    let messages = document.getElementById("messages");
+
+    let text = input.value.toLowerCase();
+
+    // Show your message
+    let msg = document.createElement("p");
+    msg.textContent = "You: " + input.value;
+    messages.appendChild(msg);
+
+    // Decide owner's reply
+    let replyText = "Yes, it's available!";
+
+    if(text.includes("where") || text.includes("meet")){
+        replyText = "At the canteen at 5 PM";
+    }
+
+    // Show reply with delay
+    setTimeout(()=>{
+        let reply = document.createElement("p");
+        reply.textContent = "Owner: " + replyText;
+        messages.appendChild(reply);
+    }, 700);
+
+    input.value = "";
+}
+
+
+</script>
+<script>
+function showNumber(){
+    alert("Call Owner: 9876543210");
+}
+</script>
+
+
+<script>
+function reserveItem() {
+    localStorage.setItem("calculatorReserved", "true");
+    window.location.href = "home.html";
+}
+</script>
+</body>
+</html>
