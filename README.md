@@ -6,23 +6,23 @@
 
 ## Basic Details
 
-### Team Name: [Name]
+### Team Name: [Feba Biju]
 
 ### Team Members
-- Member 1: [Name] - [College]
-- Member 2: [Name] - [College]
+- Member 1: [Feba Biju] - [Government Engineering College of Idukki]
+  
 
 ### Hosted Project Link
 [mention your project hosted link here]
 
 ### Project Description
-[2-3 lines about what your project does]
+[A site that allows to buy/sel/borrow secondhand things like calculator ,books etc within the GECI campus.Makes it more sustainable .]
 
 ### The Problem statement
-[What problem are you solving?]
+[When seniors pass they find it difficult to get rid of their items and juniors find it difficult or expensive to buy new stuff?]
 
 ### The Solution
-[How are you solving it?]
+[by making a site which helps communicate within the students to share their items or sell unwanted items and buy the needed ones]
 
 ---
 
@@ -31,10 +31,10 @@
 ### Technologies/Components Used
 
 **For Software:**
-- Languages used: [e.g., JavaScript, Python, Java]
-- Frameworks used: [e.g., React, Django, Spring Boot]
-- Libraries used: [e.g., axios, pandas, JUnit]
-- Tools used: [e.g., VS Code, Git, Docker]
+- Languages used: [ JavaScript,HTML,CSS]
+- Frameworks used: []
+- Libraries used: []
+- Tools used: [Visual Studio Code,Google Chrome,Windows 11]
 
 **For Hardware:**
 - Main components: [List main components]
@@ -46,10 +46,10 @@
 ## Features
 
 List the key features of your project:
-- Feature 1: [Description]
-- Feature 2: [Description]
-- Feature 3: [Description]
-- Feature 4: [Description]
+- Feature 1: [allows you to borrow things]
+- Feature 2: [the buyer and seller can contact directly]
+- Feature 3: [only available for the college students ]
+- Feature 4: [reserves your object once you borrow or buy]
 
 ---
 
@@ -83,14 +83,16 @@ List the key features of your project:
 
 #### Screenshots (Add at least 3)
 
-![Screenshot1](Add screenshot 1 here with proper name)
-*Add caption explaining what this shows*
+![Scre<img width="1920" height="1080" alt="index" src="https://github.com/user-attachments/assets/33aa41a8-bc1f-4c8e-9358-67b9c8aa2f6c" />
+enshot1](Add screenshot 1 here with proper name)
+*this shows how the site opens *
 
-![Screenshot2](Add screenshot 2 here with proper name)
-*Add caption explaining what this shows*
+![Scre<img width="1920" height="1008" alt="list" src="https://github.com/user-attachments/assets/10aff66f-6017-45e1-8c8c-266f9afbb676" />
+enshot2](Add screenshot 2 here with proper name)
+*it shows what happens when we click an item to buy or borrow*
 
 ![Screenshot3](Add screenshot 3 here with proper name)
-*Add caption explaining what this shows*
+*shows how ypu post the objects
 
 #### Diagrams
 
